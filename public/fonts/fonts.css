@@ -1,0 +1,6 @@
+/* Self-hosted copies of the two typefaces, so the page looks right offline.
+   Both are under the SIL Open Font License (see the LICENSE files here). */
+@font-face { font-family: "Gloock"; font-weight: 400; font-display: swap; src: url("gloock-400.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400; font-display: swap; src: url("schibsted-grotesk-400.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 500; font-display: swap; src: url("schibsted-grotesk-500.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 600; font-display: swap; src: url("schibsted-grotesk-600.woff2") format("woff2"); }

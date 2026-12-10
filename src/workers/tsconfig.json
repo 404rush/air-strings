@@ -1,0 +1,8 @@
+{
+  // Code that runs in its own thread: the sound engine (an AudioWorklet), the hand tracker
+  // (a Web Worker) and the offline cache (a service worker). No page, no DOM.
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "lib": ["ES2023", "WebWorker"] },
+  "include": ["."],
+  "exclude": []
+}

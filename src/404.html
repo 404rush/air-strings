@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="rush">
+<meta name="robots" content="noindex">
+<title>404: strings not found · Air Strings</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<!-- ﹏𓊝﹏ A page that isn't there, with one string that is. -->
+<style>
+  :root { --ink: #15102A; --brass: #D4A857; --bone: #EAE4D8; --lilac: #9C93B8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--ink); color: var(--bone);
+    font: 400 16px/1.55 "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif; overflow: hidden; }
+  canvas { position: fixed; inset: 0; touch-action: none; }
+  main { position: relative; z-index: 1; max-width: 40ch; margin: 0 auto; padding: 14vh 24px 0; pointer-events: none; }
+  h1 { font: 400 clamp(44px, 8vw, 76px)/1 "Gloock", Georgia, serif; margin: 0 0 14px; }
+  p { margin: 0 0 10px; color: var(--lilac); }
+  a { color: var(--brass); pointer-events: auto; text-underline-offset: 3px; }
+  .sig { position: fixed; right: 18px; bottom: 14px; color: var(--lilac); font-size: 13px; z-index: 1; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+  <h1>404</h1>
+  <p>Strings not found. This page isn't here, but one string is: sweep across it.</p>
+  <p><a href="/">Back to Air Strings</a></p>
+</main>
+<p class="sig" title="Arush Giri">﹏𓊝﹏</p>
+<script type="module" src="./404.ts"></script>
+</body>
+</html>
