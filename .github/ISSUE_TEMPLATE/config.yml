@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security or privacy problem privately
+    url: https://github.com/404rush/air-strings/security/advisories/new
+    about: Please don't post these in a public issue.

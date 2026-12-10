@@ -1,0 +1,18 @@
+# Keeps the build tools and the GitHub Actions up to date, once a month.
+# The hand-tracking library (@mediapipe/tasks-vision) is pinned on purpose: update it by
+# hand and run the tests, since the model and library versions go together.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    ignore:
+      - dependency-name: "@mediapipe/tasks-vision"
+    groups:
+      build-tools:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+public/models/
+.vercel
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
