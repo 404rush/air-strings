@@ -1,0 +1,51 @@
+{
+  "name": "air-strings",
+  "version": "1.2.1",
+  "description": "An instrument you play in the air: pinch to stretch strings, sweep a finger to pluck. Webcam hand tracking and real-time string synthesis, all in the browser.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Arush Giri (https://github.com/404rush)",
+  "homepage": "https://github.com/404rush/air-strings#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/404rush/air-strings.git"
+  },
+  "bugs": {
+    "url": "https://github.com/404rush/air-strings/issues"
+  },
+  "keywords": [
+    "hand-tracking",
+    "mediapipe",
+    "web-audio",
+    "audioworklet",
+    "instrument",
+    "karplus-strong",
+    "webcam",
+    "music",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs && node scripts/preview.mjs",
+    "typecheck": "tsc -p . && tsc -p src/workers",
+    "lint": "eslint .",
+    "test": "python3 -m pytest tests -q",
+    "check": "npm run typecheck && npm run lint && npm test"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "0.10.14"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0"
+  }
+}
