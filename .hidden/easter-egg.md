@@ -45,7 +45,7 @@ Open the developer tools (F12) and look at the console.
 
 ## Where the signature hides
 
-﹏𓊝﹏ is Arush Giri's signature. Besides the places above, it's in:
+﹏𓊝﹏ is my signature. Besides the places above, it's in:
 
 - the page: the title mark and the welcome screen credit (both clickable), and the 404 page
 - the code: the top of several source files, the build banner at the top of every bundled script, `tsconfig.json`, `eslint.config.js`, `.editorconfig` and most test files
