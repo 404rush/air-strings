@@ -1,5 +1,0 @@
-# Vercel only needs the sources and the build script; the build writes dist/
-tests/
-test-results/
-docs/
-.github/
