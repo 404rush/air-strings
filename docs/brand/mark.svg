@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <!-- ﹏𓊝﹏ Air Strings mark: three strings and their brass pegs, the middle one ringing -->
+  <rect x="0" y="0" width="64.0" height="64.0" rx="14.0" fill="#15102A"/>
+  <g stroke-linecap="round" fill="none" stroke-width="3.00"><path d="M18.00 12.00 L22.00 52.00" stroke="#F2C35B"/><path d="M30.00 17.00 Q37.50 34.00 34.00 52.00" stroke="#EE6BCF"/><path d="M42.00 25.00 L46.00 52.00" stroke="#6FA2F7"/></g>
+  <g fill="#15102A" stroke="#D4A857" stroke-width="2.00"><circle cx="18.00" cy="12.00" r="2.90"/><circle cx="22.00" cy="52.00" r="2.90"/><circle cx="30.00" cy="17.00" r="2.90"/><circle cx="34.00" cy="52.00" r="2.90"/><circle cx="42.00" cy="25.00" r="2.90"/><circle cx="46.00" cy="52.00" r="2.90"/></g>
+</svg>

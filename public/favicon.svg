@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- ﹏𓊝﹏ Air Strings icon: three strings and their brass pegs, the middle one ringing -->
+  <rect width="64" height="64" rx="14" fill="#15102A"/>
+  <g stroke-linecap="round" fill="none" stroke-width="3">
+    <path d="M18 12 L22 52" stroke="#F2C35B"/>
+    <path d="M30 17 Q37.5 34 34 52" stroke="#EE6BCF"/>
+    <path d="M42 25 L46 52" stroke="#6FA2F7"/>
+  </g>
+  <g fill="#15102A" stroke="#D4A857" stroke-width="2">
+    <circle cx="18" cy="12" r="2.9"/><circle cx="22" cy="52" r="2.9"/>
+    <circle cx="30" cy="17" r="2.9"/><circle cx="34" cy="52" r="2.9"/>
+    <circle cx="42" cy="25" r="2.9"/><circle cx="46" cy="52" r="2.9"/>
+  </g>
+</svg>

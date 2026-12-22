@@ -1,0 +1,19 @@
+/* ﹏𓊝﹏ */
+
+/* MADE BY */
+    Arush Giri (rush)
+    GitHub: 404rush
+
+/* THANKS */
+    MediaPipe, by Google, for finding hands in a webcam picture
+    Kevin Karplus and Alex Strong, whose 1983 plucked-string algorithm still sings
+    Ernst Chladni, who sprinkled sand on a violin plate in 1787
+    The Gloock and Schibsted Grotesk type designers
+
+/* SITE */
+    Standards: HTML, CSS, TypeScript, Web Audio (AudioWorklet), Web MIDI
+    Software: strict TypeScript, no framework, bundled by esbuild into one page
+    Tracking: in the browser; no camera picture ever leaves the device
+
+/* ONE MORE THING */
+    Try typing "rush" on the welcome screen.
