@@ -127,24 +127,30 @@ def camera_page(browser, base_url, init="", main_thread=False):
     page.wait_for_function(CAM_READY, timeout=20000)
     return ctx, page
 
-COUNT_FRAMES = """window.__frames = 0; const r = HTMLVideoElement.prototype.requestVideoFrameCallback;
-  if (r) HTMLVideoElement.prototype.requestVideoFrameCallback = function (cb) { window.__frames++; return r.call(this, cb); };"""
+# Counts how many frame-loop callbacks run for each camera frame. The browser numbers every
+# frame it shows (presentedFrames). One loop means one callback per frame; a loop left
+# running from an earlier camera session would add a second callback for the same frame.
+COUNT_FRAMES = """window.__perFrame = new Map();
+  const r = HTMLVideoElement.prototype.requestVideoFrameCallback;
+  if (r) HTMLVideoElement.prototype.requestVideoFrameCallback = function (cb) {
+    return r.call(this, (now, meta) => { __perFrame.set(meta.presentedFrames, (__perFrame.get(meta.presentedFrames) || 0) + 1); return cb(now, meta); });
+  };"""
 
 def test_turning_the_camera_off_and_on_keeps_one_frame_loop(browser, base_url):
     ctx, page = camera_page(browser, base_url, COUNT_FRAMES)
-    rate = lambda: page.evaluate("(async () => { const n = window.__frames; await new Promise(r => setTimeout(r, 1500)); return window.__frames - n; })()")
-    # Measure the normal rate once tracking is running: while the model is still loading the
-    # page is busy and counts fewer frames, which made this test fail at random
-    page.wait_for_function("airStrings.tracker() && airStrings.tracker().mode", timeout=30000)
-    page.wait_for_timeout(500)
-    first = max(rate(), rate())
     for _ in range(3):
         page.click("#camToggle"); page.click("#camToggle")
         page.wait_for_function(CAM_READY, timeout=20000)
     page.wait_for_function("airStrings.tracker() && airStrings.tracker().mode", timeout=30000)
+    # Let the last callback of each old session run out, then watch the frames for 2 s.
+    # Counting callbacks per frame doesn't depend on how fast the machine is: comparing frame
+    # rates did, and failed on slow CI runners while the tracker was still warming up.
     page.wait_for_timeout(500)
-    # One extra loop per toggle would mean four loops by now: at least double the rate
-    assert rate() < first * 1.6 + 3
+    page.evaluate("__perFrame.clear()")
+    page.wait_for_timeout(2000)
+    frames, most = page.evaluate("[__perFrame.size, Math.max(0, ...__perFrame.values())]")
+    assert frames >= 3, "the camera should have shown a few frames"
+    assert most == 1, f"{most} frame loops are running (one per camera session that wasn't stopped)"
     ctx.close()
 
 import pytest

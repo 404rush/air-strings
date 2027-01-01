@@ -12,7 +12,7 @@ What changed in each version of Air Strings. Newest first.
 ### Fixed
 
 - The tests failed to install after Dependabot moved TypeScript to 7.1.2.
-- The frame-loop test could fail at random while the hand-tracking model was still loading.
+- The frame-loop test failed on slow CI runners. It compared frame rates, which change with the machine's speed and while tracking warms up. It now counts frame-loop callbacks for each camera frame, which is 1 with one loop whatever the speed.
 
 ## 1.3.2 (2026-12-11)
 
