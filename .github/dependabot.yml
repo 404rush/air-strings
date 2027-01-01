@@ -1,6 +1,7 @@
 # Keeps the build tools and the GitHub Actions up to date, once a month.
 # The hand-tracking library (@mediapipe/tasks-vision) is pinned on purpose: update it by
-# hand and run the tests, since the model and library versions go together.
+# hand and run the tests, since the model and library versions go together. TypeScript's
+# major versions are also done by hand (see below).
 version: 2
 updates:
   - package-ecosystem: npm
@@ -9,6 +10,10 @@ updates:
       interval: monthly
     ignore:
       - dependency-name: "@mediapipe/tasks-vision"
+      # TypeScript 7 can't be installed alongside typescript-eslint 8, which supports only
+      # TypeScript below 6.1. Take TypeScript majors by hand once typescript-eslint supports them.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     groups:
       build-tools:
         patterns: ["*"]

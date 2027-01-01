@@ -2,6 +2,18 @@
 
 What changed in each version of Air Strings. Newest first.
 
+## Unreleased
+
+### Changed
+
+- Only `main` deploys to Vercel by itself. Branches and pull requests no longer get a preview deployment automatically; make one from the Vercel dashboard or the CLI when you want it.
+- TypeScript stays on 6.x, since typescript-eslint 8 doesn't support TypeScript 7 yet. Dependabot now leaves TypeScript's major versions alone.
+
+### Fixed
+
+- The tests failed to install after Dependabot moved TypeScript to 7.1.2.
+- The frame-loop test could fail at random while the hand-tracking model was still loading.
+
 ## 1.3.2 (2026-12-11)
 
 ### Added

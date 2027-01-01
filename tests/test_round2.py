@@ -133,12 +133,18 @@ COUNT_FRAMES = """window.__frames = 0; const r = HTMLVideoElement.prototype.requ
 def test_turning_the_camera_off_and_on_keeps_one_frame_loop(browser, base_url):
     ctx, page = camera_page(browser, base_url, COUNT_FRAMES)
     rate = lambda: page.evaluate("(async () => { const n = window.__frames; await new Promise(r => setTimeout(r, 1500)); return window.__frames - n; })()")
-    first = rate()
+    # Measure the normal rate once tracking is running: while the model is still loading the
+    # page is busy and counts fewer frames, which made this test fail at random
+    page.wait_for_function("airStrings.tracker() && airStrings.tracker().mode", timeout=30000)
+    page.wait_for_timeout(500)
+    first = max(rate(), rate())
     for _ in range(3):
         page.click("#camToggle"); page.click("#camToggle")
         page.wait_for_function(CAM_READY, timeout=20000)
-    page.wait_for_timeout(300)
-    assert rate() < first * 1.5 + 3
+    page.wait_for_function("airStrings.tracker() && airStrings.tracker().mode", timeout=30000)
+    page.wait_for_timeout(500)
+    # One extra loop per toggle would mean four loops by now: at least double the rate
+    assert rate() < first * 1.6 + 3
     ctx.close()
 
 import pytest

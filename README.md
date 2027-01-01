@@ -100,7 +100,7 @@ The first build downloads the hand-tracking model (about 8 MB) into `public/mode
 
 1. Push the repository to GitHub, or press the button above to copy it.
 2. Import it at [vercel.com/new](https://vercel.com/new). There's nothing to configure: `vercel.json` sets the install command, the build and the output folder.
-3. Every push to `main` deploys, and every pull request gets its own preview link.
+3. Every push to `main` deploys. Other branches and pull requests don't deploy by themselves: `vercel.json` turns that off, so Dependabot's pull requests don't each get a preview. To get a preview of a branch, create a deployment from its name in the Vercel dashboard (Deployments, then Create Deployment), or run `vercel deploy` from that branch with the Vercel CLI.
 
 The build bundles the hand-tracking library and model with the site, so it never depends on a CDN and keeps working offline after the first visit. Each deploy gets its own cache name, so returning players always get the newest version. `vercel.json` also sets security headers and allows the camera for this site only.
 
